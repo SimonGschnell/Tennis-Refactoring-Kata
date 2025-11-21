@@ -48,12 +48,12 @@ namespace Tennis
             {
                 return ScoresBelow4Calculation();
             }
-            return ScoresGreaterEqual4Calculation();
+            return AdvantageOrWin(m_score1 - m_score2);
         }
 
-        private string ScoresGreaterEqual4Calculation()
+        private string AdvantageOrWin(int scoreDifference)
         {
-            var minusResult = m_score1 - m_score2;
+            var minusResult = scoreDifference;
             var score = minusResult switch
             {
                 1 => "Advantage player1",
