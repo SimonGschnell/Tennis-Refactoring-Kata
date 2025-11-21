@@ -77,21 +77,7 @@ namespace Tennis
                     tempScore = m_score2;
                 }
 
-                switch (tempScore)
-                {
-                    case Love:
-                        finalScore += nameof(Love);
-                        break;
-                    case Fifteen:
-                        finalScore += nameof(Fifteen);
-                        break;
-                    case Thirty:
-                        finalScore += nameof(Thirty);
-                        break;
-                    case Forty:
-                        finalScore += nameof(Forty);
-                        break;
-                }
+                finalScore += ScoreToString(tempScore);
             }
 
             return finalScore;
