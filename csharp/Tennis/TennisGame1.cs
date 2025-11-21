@@ -7,6 +7,11 @@ namespace Tennis
         private string player1Name;
         private string player2Name;
 
+        private const int Love = 0;
+        private const int Fifteen = 1;
+        private const int Thirty = 2;
+        private const int Forty = 3;
+        
         public TennisGame1(string player1Name, string player2Name)
         {
             this.player1Name = player1Name;
