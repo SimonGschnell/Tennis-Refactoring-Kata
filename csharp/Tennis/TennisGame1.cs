@@ -25,7 +25,7 @@ namespace Tennis
         {
             if (m_score1 == m_score2)
             {
-                return EqualScores();
+                return EqualScoresCalculation();
             }
 
             if (m_score1 < 4 && m_score2 < 4)
@@ -83,7 +83,7 @@ namespace Tennis
             return finalScore;
         }
 
-        private string EqualScores()
+        private string EqualScoresCalculation()
         {
             var score = "";
             score = m_score1 switch
