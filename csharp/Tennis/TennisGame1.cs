@@ -23,9 +23,9 @@ namespace Tennis
 
         public string GetScore()
         {
-            var score = "";
             if (m_score1 == m_score2)
             {
+                var score = "";
                 score = m_score1 switch
                 {
                     0 => "Love-All",
@@ -33,9 +33,11 @@ namespace Tennis
                     2 => "Thirty-All",
                     _ => "Deuce"
                 };
+                return score;
             }
             else if (m_score1 >= 4 || m_score2 >= 4)
             {
+                var score = "";
                 var minusResult = m_score1 - m_score2;
                 score = minusResult switch
                 {
@@ -44,11 +46,14 @@ namespace Tennis
                     >= 2 => "Win for player1",
                     _ => "Win for player2"
                 };
+                return score;
             }
             else
             {
+                var score = "";
                 for (var i = 1; i < 3; i++)
                 {
+                    
                     int tempScore;
                     if (i == 1) tempScore = m_score1;
                     else { score += "-"; tempScore = m_score2; }
@@ -67,9 +72,11 @@ namespace Tennis
                             score += "Forty";
                             break;
                     }
+                    
                 }
+                return score;
             }
-            return score;
+            
         }
     }
 }
