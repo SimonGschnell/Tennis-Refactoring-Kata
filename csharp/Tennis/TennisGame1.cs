@@ -67,17 +67,17 @@ namespace Tennis
 
                 switch (tempScore)
                 {
-                    case 0:
-                        finalScore += "Love";
+                    case Love:
+                        finalScore += nameof(Love);
                         break;
-                    case 1:
-                        finalScore += "Fifteen";
+                    case Fifteen:
+                        finalScore += nameof(Fifteen);
                         break;
-                    case 2:
-                        finalScore += "Thirty";
+                    case Thirty:
+                        finalScore += nameof(Thirty);
                         break;
-                    case 3:
-                        finalScore += "Forty";
+                    case Forty:
+                        finalScore += nameof(Forty);
                         break;
                 }
             }
