@@ -2,8 +2,8 @@ namespace Tennis
 {
     public class TennisGame1 : ITennisGame
     {
-        private int m_score1 = 0;
-        private int m_score2 = 0;
+        private int m_score1 = Love;
+        private int m_score2 = Love;
         private string player1Name;
         private string player2Name;
 
