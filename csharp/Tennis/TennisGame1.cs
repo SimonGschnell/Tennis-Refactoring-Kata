@@ -11,6 +11,18 @@ namespace Tennis
         private const int Fifteen = 1;
         private const int Thirty = 2;
         private const int Forty = 3;
+
+        private static string ScoreToString(int score)
+        {
+            return score switch
+            {
+                Love => nameof(Love),
+                Fifteen => nameof(Fifteen),
+                Thirty => nameof(Thirty),
+                Forty => nameof(Forty),
+                _ => null
+            };
+        }
         
         public TennisGame1(string player1Name, string player2Name)
         {
