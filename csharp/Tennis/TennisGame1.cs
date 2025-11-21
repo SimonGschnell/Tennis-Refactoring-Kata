@@ -1,3 +1,5 @@
+using System;
+
 namespace Tennis
 {
     public class TennisGame1 : ITennisGame
@@ -32,7 +34,7 @@ namespace Tennis
 
         public void WonPoint(string playerName)
         {
-            if (playerName == "player1")
+            if (playerName == player1Name)
                 m_score1 += 1;
             else
                 m_score2 += 1;
@@ -41,49 +43,31 @@ namespace Tennis
         public string GetScore()
         {
             if (m_score1 == m_score2)
-            {
-                return EqualScoresCalculation();
-            }
-            if (m_score1 < 4 && m_score2 < 4)
-            {
-                return ScoresBelow4Calculation();
-            }
-            return AdvantageOrWin(m_score1 - m_score2);
+                return EqualScore();
+            if (m_score1 >= 4 || m_score2 >= 4) 
+                return AdvantageOrWin(m_score1 - m_score2);
+            return DifferentScores();
         }
 
-        private string AdvantageOrWin(int scoreDifference)
+        private static string AdvantageOrWin(int scoreDifference)
         {
-            var minusResult = scoreDifference;
-            var score = minusResult switch
-            {
-                1 => "Advantage player1",
-                -1 => "Advantage player2",
-                >= 2 => "Win for player1",
-                _ => "Win for player2"
-            };
-            return score;
+            var leadingPlayer = scoreDifference > 0 ? 1 : 2;
+            return IsAdvantage(scoreDifference) 
+                ? $"Advantage player{leadingPlayer}" 
+                : $"Win for player{leadingPlayer}";
         }
 
-        private string ScoresBelow4Calculation()
+        private static bool IsAdvantage(int minusResult)
         {
-            var finalScore = "";
-            for (var i = 1; i < 3; i++)
-            {
-                int tempScore;
-                if (i == 1) tempScore = m_score1;
-                else
-                {
-                    finalScore += "-";
-                    tempScore = m_score2;
-                }
-
-                finalScore += ScoreToString(tempScore);
-            }
-
-            return finalScore;
+            return Math.Abs(minusResult) == 1 ;
         }
 
-        private string EqualScoresCalculation()
+        private string DifferentScores()
+        {
+            return $"{ScoreToString(m_score1)}-{ScoreToString(m_score2)}";
+        }
+
+        private string EqualScore()
         {
             return m_score1 < 3 ? $"{ScoreToString(m_score1)}-All" : "Deuce";
         }
