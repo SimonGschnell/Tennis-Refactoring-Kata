@@ -33,6 +33,11 @@ namespace Tennis
                 return ScoresBelow4Calculation();
             }
 
+            return ScoresGreaterEqual4Calculation();
+        }
+
+        private string ScoresGreaterEqual4Calculation()
+        {
             var score = "";
             var minusResult = m_score1 - m_score2;
             score = minusResult switch
