@@ -85,13 +85,7 @@ namespace Tennis
 
         private string EqualScoresCalculation()
         {
-            return m_score1 switch
-            {
-                0 => "Love-All",
-                1 => "Fifteen-All",
-                2 => "Thirty-All",
-                _ => "Deuce"
-            };
+            return m_score1 < 3 ? $"{ScoreToString(m_score1)}-All" : "Deuce";
         }
     }
 }
