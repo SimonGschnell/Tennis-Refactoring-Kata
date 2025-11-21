@@ -27,20 +27,17 @@ namespace Tennis
             {
                 return EqualScoresCalculation();
             }
-
             if (m_score1 < 4 && m_score2 < 4)
             {
                 return ScoresBelow4Calculation();
             }
-
             return ScoresGreaterEqual4Calculation();
         }
 
         private string ScoresGreaterEqual4Calculation()
         {
-            var score = "";
             var minusResult = m_score1 - m_score2;
-            score = minusResult switch
+            var score = minusResult switch
             {
                 1 => "Advantage player1",
                 -1 => "Advantage player2",
@@ -85,15 +82,13 @@ namespace Tennis
 
         private string EqualScoresCalculation()
         {
-            var score = "";
-            score = m_score1 switch
+            return m_score1 switch
             {
                 0 => "Love-All",
                 1 => "Fifteen-All",
                 2 => "Thirty-All",
                 _ => "Deuce"
             };
-            return score;
         }
     }
 }
