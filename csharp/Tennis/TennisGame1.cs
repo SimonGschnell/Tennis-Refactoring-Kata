@@ -27,27 +27,37 @@ namespace Tennis
             {
                 return EqualScores();
             }
-            if (m_score1 >= 4 || m_score2 >= 4)
+
+            if (m_score1 < 4 && m_score2 < 4)
             {
-                var score = "";
-                var minusResult = m_score1 - m_score2;
-                score = minusResult switch
-                {
-                    1 => "Advantage player1",
-                    -1 => "Advantage player2",
-                    >= 2 => "Win for player1",
-                    _ => "Win for player2"
-                };
-                return score;
+                return ScoresBelow4Calculation();
             }
 
+            var score = "";
+            var minusResult = m_score1 - m_score2;
+            score = minusResult switch
+            {
+                1 => "Advantage player1",
+                -1 => "Advantage player2",
+                >= 2 => "Win for player1",
+                _ => "Win for player2"
+            };
+            return score;
+        }
+
+        private string ScoresBelow4Calculation()
+        {
             var finalScore = "";
             for (var i = 1; i < 3; i++)
             {
-                    
                 int tempScore;
                 if (i == 1) tempScore = m_score1;
-                else { finalScore += "-"; tempScore = m_score2; }
+                else
+                {
+                    finalScore += "-";
+                    tempScore = m_score2;
+                }
+
                 switch (tempScore)
                 {
                     case 0:
@@ -63,8 +73,8 @@ namespace Tennis
                         finalScore += "Forty";
                         break;
                 }
-                    
             }
+
             return finalScore;
         }
 
