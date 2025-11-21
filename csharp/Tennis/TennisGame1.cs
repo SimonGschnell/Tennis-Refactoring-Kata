@@ -35,7 +35,7 @@ namespace Tennis
                 };
                 return score;
             }
-            else if (m_score1 >= 4 || m_score2 >= 4)
+            if (m_score1 >= 4 || m_score2 >= 4)
             {
                 var score = "";
                 var minusResult = m_score1 - m_score2;
@@ -48,35 +48,32 @@ namespace Tennis
                 };
                 return score;
             }
-            else
+
+            var finalScore = "";
+            for (var i = 1; i < 3; i++)
             {
-                var score = "";
-                for (var i = 1; i < 3; i++)
+                    
+                int tempScore;
+                if (i == 1) tempScore = m_score1;
+                else { finalScore += "-"; tempScore = m_score2; }
+                switch (tempScore)
                 {
-                    
-                    int tempScore;
-                    if (i == 1) tempScore = m_score1;
-                    else { score += "-"; tempScore = m_score2; }
-                    switch (tempScore)
-                    {
-                        case 0:
-                            score += "Love";
-                            break;
-                        case 1:
-                            score += "Fifteen";
-                            break;
-                        case 2:
-                            score += "Thirty";
-                            break;
-                        case 3:
-                            score += "Forty";
-                            break;
-                    }
-                    
+                    case 0:
+                        finalScore += "Love";
+                        break;
+                    case 1:
+                        finalScore += "Fifteen";
+                        break;
+                    case 2:
+                        finalScore += "Thirty";
+                        break;
+                    case 3:
+                        finalScore += "Forty";
+                        break;
                 }
-                return score;
+                    
             }
-            
+            return finalScore;
         }
     }
 }
