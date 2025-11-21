@@ -25,15 +25,7 @@ namespace Tennis
         {
             if (m_score1 == m_score2)
             {
-                var score = "";
-                score = m_score1 switch
-                {
-                    0 => "Love-All",
-                    1 => "Fifteen-All",
-                    2 => "Thirty-All",
-                    _ => "Deuce"
-                };
-                return score;
+                return EqualScores();
             }
             if (m_score1 >= 4 || m_score2 >= 4)
             {
@@ -74,6 +66,19 @@ namespace Tennis
                     
             }
             return finalScore;
+        }
+
+        private string EqualScores()
+        {
+            var score = "";
+            score = m_score1 switch
+            {
+                0 => "Love-All",
+                1 => "Fifteen-All",
+                2 => "Thirty-All",
+                _ => "Deuce"
+            };
+            return score;
         }
     }
 }
